@@ -7,7 +7,7 @@
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
-        <TextBox x:Name="EditValue" HorizontalAlignment="Center" TextWrapping="Wrap" VerticalAlignment="Center" Width="180" TextAlignment="Center" Padding="0,5,0,5" FontSize="24" PreviewTextInput="EditValue_PreviewTextInput" />
+        <TextBox x:Name="EditValue" HorizontalAlignment="Center" TextWrapping="Wrap" VerticalAlignment="Center" Width="180" TextAlignment="Center" Padding="0,5,0,5" FontSize="24" PreviewTextInput="EditValue_PreviewTextInput" Text="{Binding Value, Mode=TwoWay, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:NumericInput}}, UpdateSourceTrigger=PropertyChanged}" />
         <TextBlock x:Name="Placeholder" HorizontalAlignment="Center" TextWrapping="Wrap" Text="숫자 입력..." VerticalAlignment="Center" FontSize="20" Width="178" TextAlignment="Center" Foreground="#FFAFAFAF" FontWeight="Bold" IsHitTestVisible="False">
             <TextBlock.Style>
                 <Style TargetType="TextBlock">

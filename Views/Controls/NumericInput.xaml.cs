@@ -1,6 +1,7 @@
 ﻿using System.Windows.Controls;
 using System.Windows.Input;
 using System.Text.RegularExpressions;
+using System.Windows;
 
 namespace DcaSimulator.Views.Controls
 {
@@ -9,6 +10,16 @@ namespace DcaSimulator.Views.Controls
     /// </summary>
     public partial class NumericInput : UserControl
     {
+        public static readonly DependencyProperty ValueProperty =
+            DependencyProperty.Register("Value", typeof(string), typeof(NumericInput),
+                new FrameworkPropertyMetadata(string.Empty, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault));
+
+        public string Value
+        {
+            get => (string)GetValue(ValueProperty);
+            set => SetValue(ValueProperty, value);
+        }
+
         public NumericInput()
         {
             InitializeComponent();

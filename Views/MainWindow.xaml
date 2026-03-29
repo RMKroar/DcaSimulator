@@ -29,12 +29,12 @@
                 <ColumnDefinition Width="2*"/>
                 <ColumnDefinition Width="3*"/>
             </Grid.ColumnDefinitions>
-            <DatePicker x:Name="InputStart" HorizontalAlignment="Center" Grid.Row="1" VerticalAlignment="Top" FontSize="18" Margin="0,5,0,0">
+            <DatePicker x:Name="InputStart" HorizontalAlignment="Center" Grid.Row="1" VerticalAlignment="Top" FontSize="18" Margin="0,5,0,0" SelectedDate="{Binding InputStart, UpdateSourceTrigger=PropertyChanged}">
                 <DatePicker.CalendarStyle>
                     <Style/>
                 </DatePicker.CalendarStyle>
             </DatePicker>
-            <DatePicker x:Name="InputEnd" HorizontalAlignment="Center" Grid.Row="1" VerticalAlignment="Top" FontSize="18" Grid.Column="1" Margin="0,5,0,0">
+            <DatePicker x:Name="InputEnd" HorizontalAlignment="Center" Grid.Row="1" VerticalAlignment="Top" FontSize="18" Grid.Column="1" Margin="0,5,0,0" SelectedDate="{Binding InputEnd, UpdateSourceTrigger=PropertyChanged}">
                 <DatePicker.CalendarStyle>
                     <Style/>
                 </DatePicker.CalendarStyle>
@@ -44,9 +44,9 @@
             <TextBlock x:Name="TxtAmount" HorizontalAlignment="Center" TextWrapping="Wrap" VerticalAlignment="Center" FontSize="24" FontWeight="Bold" Text="1회 투자금액" Grid.Column="2"/>
             <TextBlock x:Name="TxtInterval" HorizontalAlignment="Center" TextWrapping="Wrap" VerticalAlignment="Center" FontSize="24" FontWeight="Bold" Text="투자 간격 (일)" Grid.Column="3"/>
             <TextBlock x:Name="TxtYield" HorizontalAlignment="Center" TextWrapping="Wrap" VerticalAlignment="Center" FontSize="24" FontWeight="Bold" Text="총 수익 (수익률)" Grid.Column="4"/>
-            <Controls:NumericInput x:Name="InputAmount" Grid.Column="2" HorizontalAlignment="Center" Grid.Row="1" VerticalAlignment="Top" Width="180"/>
-            <Controls:NumericInput x:Name="InputInterval" Grid.Column="3" HorizontalAlignment="Center" Grid.Row="1" VerticalAlignment="Top" Width="180"/>
-            <TextBlock x:Name="TxtResult" HorizontalAlignment="Center" TextWrapping="Wrap" VerticalAlignment="Top" FontSize="24" FontWeight="Bold" Text="-" Grid.Column="4" Margin="0,6,0,0" Grid.Row="1"/>
+            <Controls:NumericInput x:Name="InputAmount" Value="{Binding InputAmount, Mode=TwoWay}" Grid.Column="2" HorizontalAlignment="Center" Grid.Row="1" VerticalAlignment="Top" Width="180"/>
+            <Controls:NumericInput x:Name="InputInterval" Value="{Binding InputInterval, Mode=TwoWay}" Grid.Column="3" HorizontalAlignment="Center" Grid.Row="1" VerticalAlignment="Top" Width="180"/>
+            <TextBlock x:Name="TxtResult" HorizontalAlignment="Center" TextWrapping="Wrap" VerticalAlignment="Top" FontSize="24" FontWeight="Bold" Text="{Binding TxtResult}" Grid.Column="4" Margin="0,6,0,0" Grid.Row="1"/>
         </Grid>
     </Grid>
 </Window>
